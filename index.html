@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indo Himalayan Travels - Explore the Himalayas</title>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0077BE;
+            --primary-dark: #005A92;
+            --secondary: #FF6B35;
+            --accent: #00B4D8;
+            --dark: #1a1a2e;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --text-dark: #2c2c2c;
+            --text-light: #6c757d;
+            --gradient-1: linear-gradient(135deg, #0077BE 0%, #00B4D8 100%);
+            --gradient-2: linear-gradient(135deg, #FF6B35 0%, #FFA726 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--light-bg);
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.39);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.534)), url('https://images.unsplash.com/photo-1679756398608-29e265c14246?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.425)), url('https://images.unsplash.com/photo-1679756398608-29e265c14246?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            opacity: 0.3;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: -1px;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+            opacity: 0.95;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-list {
+            text-align: left;
+            display: inline-block;
+            margin: 1.5rem 0;
+        }
+
+        .hero-list li {
+            margin: 0.8rem 0;
+            font-size: 1.1rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .hero-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 1rem 3rem;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .cta-button:hover {
+            background: #ff5722;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(255, 107, 53, 0.5);
+        }
+
+        /* Carousel Styles */
+        .carousel-section {
+            padding: 5rem 2rem;
+            background: var(--white);
+        }
+
+        .carousel-section.alt-bg {
+            background: var(--light-bg);
+        }
+
+        .carousel-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-image {
+            width: 100%;
+            max-height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .carousel-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 45%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: rgb(255, 255, 255);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        .carousel-nav:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-nav.prev {
+            left: 20px;
+        }
+
+        .carousel-nav.next {
+            right: 20px;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 2rem;
+            margin-bottom:2rem;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--text-light);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.5;
+        }
+
+        .carousel-dot.active {
+            background: var(--primary);
+            opacity: 1;
+            transform: scale(1.3);
+        }
+
+        /* Adventure Cards */
+        .adventure-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .adventure-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .adventure-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .adventure-image {
+            width: 100%;
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .adventure-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .adventure-card:hover .adventure-image img {
+            transform: scale(1.1);
+        }
+
+        .adventure-content {
+            padding: 1.5rem;
+        }
+
+        .adventure-content h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .adventure-content p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Reviews Carousel */
+        .review-slide {
+            min-width: 100%;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .review-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .review-stars {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .review-text {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .review-author {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .review-location {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 3rem;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-2);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            height: 250px;
+            background: var(--text-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 119, 190, 0.95), transparent);
+            color: var(--white);
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Packages Section */
+        .packages {
+            padding: 5rem 2rem;
+            background: var(--light-bg);
+        }
+
+        .packages-grid {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .package-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .package-image {
+            width: 100%;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .package-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            
+        }
+
+        .package-image i {
+            position: relative;
+            z-index: 1;
+        }
+
+        .package-header {
+            padding: 1.5rem 2rem 1rem;
+        }
+
+        .package-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .package-duration {
+            color: var(--primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .package-body {
+            padding: 2rem;
+        }
+
+        .package-body p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .package-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.9rem;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .package-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .more-packages-container {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .more-packages-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .more-packages-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 119, 190, 0.3);
+        }
+
+        /* Accommodation Section */
+        .accommodation {
+            padding: 5rem 2rem;
+            background: var(--white);
+        }
+
+        .accommodation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .accommodation-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .accommodation-intro p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .houseboat-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            background: var(--light-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .houseboat-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            padding: 2rem;
+        }
+
+        .houseboat-main-image {
+            grid-column: 1 / -1;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .houseboat-main-image img,
+        .houseboat-main-image .placeholder-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .placeholder-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-1);
+            color: white;
+            font-size: 3rem;
+        }
+
+        .houseboat-thumbnail {
+            height: 150px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .houseboat-thumbnail:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .houseboat-thumbnail img,
+        .houseboat-thumbnail .placeholder-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .houseboat-thumbnail .placeholder-image {
+            font-size: 2rem;
+        }
+
+        .houseboat-details {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .houseboat-details h3 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .houseboat-details .subtitle {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .houseboat-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .houseboat-features li {
+            padding: 0.8rem 0;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .houseboat-features li:last-child {
+            border-bottom: none;
+        }
+
+        .houseboat-features i {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            width: 25px;
+        }
+
+        .houseboat-cta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .houseboat-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .houseboat-btn.primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .houseboat-btn.primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 119, 190, 0.3);
+        }
+
+        .houseboat-btn.secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .houseboat-btn.secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .accommodation-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .highlight-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .highlight-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .highlight-card h4 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .highlight-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .rooms-section {
+            margin-top: 5rem;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .room-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .room-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .room-image {
+            width: 100%;
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .room-image .placeholder-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .room-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .room-content {
+            padding: 1.5rem;
+        }
+
+        .room-header {
+            margin-bottom: 1rem;
+        }
+
+        .room-header h4 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .room-type {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .room-amenities {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .room-amenity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .room-amenity i {
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .room-description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 1rem 0;
+        }
+
+        .room-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .room-price {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .room-price .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .room-price .period {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .room-book-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .room-book-btn:hover {
+            background: var(--primary-dark);
+            transform: translateX(5px);
+        }
+
+        .map-section {
+            margin-top: 5rem;
+            background: var(--light-bg);
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .map-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .map-info {
+            padding: 1rem;
+        }
+
+        .map-info h3 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .map-info p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .location-details {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .location-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .location-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .location-item i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            width: 30px;
+            flex-shrink: 0;
+        }
+
+        .location-item-content h4 {
+            color: var(--dark);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .location-item-content p {
+            color: var(--text-light);
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .map-embed {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            height: 450px;
+            background: var(--white);
+            position: relative;
+        }
+
+        .map-embed iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .map-placeholder i {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .map-placeholder p {
+            font-size: 1.2rem;
+            margin: 0;
+            color: white;
+            opacity: 0.9;
+        }
+
+        .directions-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .directions-btn:hover {
+            background: #ff5722;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 2rem;
+            background: var(--white);
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 119, 190, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-button {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .submit-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 119, 190, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer-section p {
+            margin: 0.5rem 0;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 1rem 2rem;
+                gap: 1rem;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+                display: none;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .houseboat-showcase {
+                grid-template-columns: 1fr;
+            }
+
+            .houseboat-images {
+                order: 2;
+            }
+
+            .houseboat-details {
+                order: 1;
+                padding: 2rem;
+            }
+
+            .houseboat-cta {
+                flex-direction: column;
+            }
+
+            .accommodation-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .room-amenities {
+                grid-template-columns: 1fr;
+            }
+
+            .room-footer {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .room-book-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .map-container {
+                grid-template-columns: 1fr;
+            }
+
+            .map-info {
+                order: 2;
+            }
+
+            .map-embed {
+                order: 1;
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="bi bi-geo-alt-fill"></i>
+                Indo Himalayan Travels
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#accommodation">Accommodation</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <h1>Indo Himalayan Travels</h1>
+            <p class="tagline">Journey Through the Roof of the World</p>
+            <p>
+                Embark on unforgettable adventures with Indo Himalayan Travels, your trusted companion for exploring the
+                magnificent Himalayas and the diverse landscapes of India.
+            </p>
+            <ul class="hero-list">
+                <li><i class="bi bi-mountains"></i> Himalayan Tours & Treks - Experience breathtaking mountain vistas
+                </li>
+                <li><i class="bi bi-compass"></i> Adventure Travel - Challenge yourself with thrilling expeditions</li>
+                <li><i class="bi bi-globe"></i> Cultural & Spiritual Journeys - Discover ancient traditions</li>
+                <li><i class="bi bi-star"></i> Customized Travel Packages - Tailored experiences across India</li>
+            </ul>
+            <a href="tel:+919906928490" class="cta-button">
+                <i class="bi bi-telephone-fill"></i> Call Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Accommodation Section -->
+    <section class="accommodation" id="accommodation">
+        <h2 class="section-title">Our Accommodation</h2>
+
+        <div class="accommodation-container">
+            <div class="accommodation-intro">
+                <p>
+                    Experience the unique charm of staying on our luxurious houseboat in the serene waters of Dal Lake,
+                    Kashmir.
+                    Enjoy traditional Kashmiri hospitality with modern amenities in one of the most beautiful settings
+                    in the Himalayas.
+                </p>
+            </div>
+
+            <div class="houseboat-showcase">
+                <div class="houseboat-images">
+                    <div class="houseboat-main-image">
+                        <div class="placeholder-image"
+                            style="background-image: url('images/houseboat.jpg') ;background-size: cover;background-position: center;">
+                            <i class="bi bi-water"></i>
+                        </div>
+                    </div>
+                    <div class="houseboat-thumbnail">
+                        <div class="placeholder-image"
+                            style="background-image:url('images/1000034449.jpg');background-size: cover;background-position: center;">
+                            <i class="bi bi-house"></i>
+                        </div>
+                    </div>
+                    <div class="houseboat-thumbnail">
+                        <div class="placeholder-image"
+                            style="background-image:url('images/1000034501.jpg');background-size: cover;background-position: center;">
+                            <i class="bi bi-door-open"></i>
+                        </div>
+                    </div>
+                    <div class="houseboat-thumbnail">
+                        <div class="placeholder-image"
+                            style="background-image:url('images/1000034458.jpg');background-size: cover;background-position: center;">
+                            <i class="bi bi-sunrise"></i>
+                        </div>
+                    </div>
+                    <div class="houseboat-thumbnail">
+                        <div class="placeholder-image"
+                            style="background-image:url('images/finedining.jpg');background-size: cover;background-position: center;">
+                            <i class="bi bi-moon-stars"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="houseboat-details">
+                    <h3>Himalayan Houseboat</h3>
+                    <p class="subtitle">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        Dal Lake, Srinagar, Kashmir
+                    </p>
+
+                    <ul class="houseboat-features">
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Luxurious rooms with lake views</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Traditional Kashmiri cuisine</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Shikara ride included</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>24/7 hospitality service</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>WiFi & modern amenities</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Stunning Himalayan backdrop</span>
+                        </li>
+                    </ul>
+
+                    <div class="houseboat-cta">
+                        <a href="#contact" class="houseboat-btn primary">
+                            <i class="bi bi-calendar-check"></i>
+                            Book Your Stay
+                        </a>
+                        <a href="tel:+919906928490" class="houseboat-btn secondary">
+                            <i class="bi bi-telephone"></i>
+                            Inquire Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accommodation-highlights">
+                <div class="highlight-card">
+                    <i class="bi bi-star-fill"></i>
+                    <h4>Premium Quality</h4>
+                    <p>Handcrafted with traditional Kashmiri woodwork and modern comforts</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="bi bi-cup-hot-fill"></i>
+                    <h4>Authentic Cuisine</h4>
+                    <p>Experience traditional Wazwan and local delicacies prepared by expert chefs</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="bi bi-sunrise-fill"></i>
+                    <h4>Scenic Beauty</h4>
+                    <p>Wake up to breathtaking views of mountains reflected in pristine waters</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="bi bi-shield-check"></i>
+                    <h4>Safe & Secure</h4>
+                    <p>Licensed and certified accommodation with all safety measures in place</p>
+                </div>
+            </div>
+
+            <!-- Rooms Section -->
+            <div class="rooms-section">
+                <h3 class="section-title" style="font-size: 2rem;">Our Rooms</h3>
+
+                <div class="rooms-grid">
+                    <!-- Room 1: Deluxe Suite -->
+                    <div class="room-card">
+                        <div class="room-image">
+                            <div class="placeholder-image"
+                                style="background-image:url('images/Delux 1.jpg');background-size: cover;background-position: center;">
+                                <i class="bi bi-door-open-fill"></i>
+                            </div>
+                            <span class="room-badge">Most Popular</span>
+                        </div>
+                        <div class="room-content">
+                            <div class="room-header">
+                                <h4>Deluxe Suite</h4>
+                                <p class="room-type">
+                                    <i class="bi bi-award"></i>
+                                    Premium Room
+                                </p>
+                            </div>
+                            <p class="room-description">
+                                Spacious suite with panoramic lake views, king-size bed, and private sitting area.
+                                Perfect for couples seeking luxury.
+                            </p>
+                            <div class="room-amenities">
+                                <div class="room-amenity">
+                                    <i class="bi bi-people"></i>
+                                    <span>2 Guests</span>
+                                </div>
+                                <div class="room-amenity">
+                                    <i class="bi bi-wifi"></i>
+                                    <span>Free WiFi</span>
+                                </div>
+                                <div class="room-amenity">
+                                    <i class="bi bi-tv"></i>
+                                    <span>Smart TV</span>
+                                </div>
+                                <div class="room-amenity">
+                                    <i class="bi bi-droplet"></i>
+                                    <span>Lake View</span>
+                                </div>
+                            </div>
+                            <div class="room-footer">
+                                <div class="room-price">
+                                    <span class="price">₹8,500</span>
+                                    <span class="period">per night</span>
+                                </div>
+                                <a href="#contact" class="room-book-btn">
+                                    Book Now <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room 3: Family Room -->
+                    <div class="room-card">
+                        <div class="room-image">
+                            <div class="placeholder-image"
+                                style="background-image:url('images/Delux4.jpg');background-size: cover;background-position: center;">
+                                <i class="bi bi-house-heart-fill"></i>
+                            </div>
+                            <span class="room-badge">Family</span>
+                        </div>
+                        <div class="room-content">
+                            <div class="room-header">
+                                <h4>Family Room</h4>
+                                <p class="room-type">
+                                    <i class="bi bi-heart"></i>
+                                    Family Special
+                                </p>
+                            </div>
+                            <p class="room-description">
+                                Perfect for families with interconnected rooms, extra beds, and child-friendly amenities
+                                for a comfortable stay.
+                            </p>
+                            <div class="room-amenities">
+                                <div class="room-amenity">
+                                    <i class="bi bi-people"></i>
+                                    <span>5 Guests</span>
+                                </div>
+                                <div class="room-amenity">
+                                    <i class="bi bi-wifi"></i>
+                                    <span>Free Wi-Fi</span>
+                                </div>
+                                <div class="room-amenity">
+                                    <i class="bi bi-safe2"></i>
+                                    <span>Safety Lock</span>
+                                </div>
+                                <div class="room-amenity">
+                                    <i class="bi bi-door-closed"></i>
+                                    <span>2 Bedrooms</span>
+                                </div>
+                            </div>
+                            <div class="room-footer">
+                                <div class="room-price">
+                                    <span class="price">₹10,500</span>
+                                    <span class="period">per night</span>
+                                </div>
+                                <a href="#contact" class="room-book-btn">
+                                    Book Now <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room 4: Classic Room -->
+                    <div class="room-card">
+                        <div class="room-image">
+                            <div class="placeholder-image"
+                                style="background-image:url('images/delux 2.jpg');background-size: cover;background-position: center;">
+                                <i class="bi bi-brightness-high-fill"></i>
+                            </div>
+                            <span class="room-badge">Best Value</span>
+                        </div>
+                        <div class="room-content">
+                            <div class="room-header">
+                                <h4>Classic Room</h4>
+                                <p class="room-type">
+                                    <i class="bi bi-check-circle"></i>
+                                    Standard Room
+                                </p>
+                            </div>
+                            <p class="room-description">
+                                Comfortable and cozy room with all essential amenities, ideal for budget-conscious
+                                travelers seeking quality.
+                            </p>
+                            <div class="room-amenities">
+                                <div class="room-amenity">
+                                    <i class="bi bi-people"></i>
+                                    <span>2 Guests</span>
+                                </div>
+                                <div class="room-amenity">
+                                    <i class="bi bi-wifi"></i>
+                                    <span>Free WiFi</span>
+                                </div>
+                                <div class="room-amenity">
+                                    <i class="bi bi-cup"></i>
+                                    <span>Tea/Coffee</span>
+                                </div>
+                                <div class="room-amenity">
+                                    <i class="bi bi-bath"></i>
+                                    <span>Private Bath</span>
+                                </div>
+                            </div>
+                            <div class="room-footer">
+                                <div class="room-price">
+                                    <span class="price">₹5,500</span>
+                                    <span class="period">per night</span>
+                                </div>
+                                <a href="#contact" class="room-book-btn">
+                                    Book Now <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="map-section">
+                <div class="map-container">
+                    <div class="map-info">
+                        <h3>Find Us on Nigeen Lake</h3>
+                        <p>
+                            Our houseboat is perfectly positioned on the pristine waters of Nigeen Lake in Srinagar,
+                            Kashmir.
+                            Experience the beauty of living on water while being close to all major attractions and the
+                            city center.
+                        </p>
+
+                        <div class="location-details">
+                            <div class="location-item">
+                                <i class="bi bi-geo-alt-fill"></i>
+                                <div class="location-item-content">
+                                    <h4>Address</h4>
+                                    <p>Nigeen Lake, Near NIT <br>Srinagar, Jammu & Kashmir 190001</p>
+                                </div>
+                            </div>
+
+                            <div class="location-item">
+                                <i class="bi bi-airplane-fill"></i>
+                                <div class="location-item-content">
+                                    <h4>From Airport</h4>
+                                    <p>15 km from Sheikh ul-Alam International Airport<br>Approximately 30 minutes by
+                                        car</p>
+                                </div>
+                            </div>
+
+                            <div class="location-item">
+                                <i class="bi bi-signpost-2-fill"></i>
+                                <div class="location-item-content">
+                                    <h4>Nearby Attractions</h4>
+                                    <p>Mughal Gardens - 2 km | Shankaracharya Temple - 3 km<br>Nishat Bagh - 5 km |
+                                        Shalimar Bagh - 7 km</p>
+                                </div>
+                            </div>
+
+                            <div class="location-item">
+                                <i class="bi bi-clock-history"></i>
+                                <div class="location-item-content">
+                                    <h4>Check-in / Check-out</h4>
+                                    <p>Check-in: 2:00 PM onwards<br>Check-out: 11:00 AM</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="https://maps.google.com/?q=Dal+Lake+Srinagar" target="_blank" class="directions-btn">
+                            <i class="bi bi-map"></i>
+                            Get Directions
+                        </a>
+                    </div>
+
+                    <div class="map-embed">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1134.6146139129228!2d74.83558265142801!3d34.115354609776055!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1768649289991!5m2!1sen!2sin"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Carousel Section -->
+    <section class="carousel-section" id="gallery">
+        <h2 class="section-title">Our Gallery</h2>
+        <div class="carousel-container">
+            <div class="carousel-wrapper" id="galleryCarousel">
+                <div class="carousel-slide">
+                    <div class="carousel-image">
+                        <div
+                            style="width:100%;height:500px;background-image:url('https://images.unsplash.com/photo-1627894485200-b92fb4353967?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');display:flex;align-items:center;justify-content:center;color:white;font-size:2rem;font-weight:700;background-size: cover;background-position: center;">
+                            Himalayan Peaks
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-image">
+                        <div
+                            style="width:100%;height:500px;background-image:url('https://images.unsplash.com/photo-1598091383021-15ddea10925d?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');background-size: cover;background-position: center;display:flex;align-items:center;justify-content:center;color:white;font-size:2rem;font-weight:700;">
+                            Trekking Adventures
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-image">
+                        <div
+                            style="width:100%;height:500px;background-image:url('https://images.unsplash.com/photo-1715457573748-8e8a70b2c1be?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');background-size: cover;background-position: center;display:flex;align-items:center;justify-content:center;color:white;font-size:2rem;font-weight:700;">
+                            Cultural Heritage
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-image">
+                        <div
+                            style="width:100%;height:500px;background-image:url('https://images.unsplash.com/photo-1577500588651-5603d971f338?q=80&w=1278&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');background-size: cover;background-position: center;display:flex;align-items:center;justify-content:center;color:white;font-size:2rem;font-weight:700;">
+                            Spiritual Sites
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-image">
+                        <div
+                            style="width:100%;height:500px;background-image:url('https://images.unsplash.com/photo-1676441019594-07142b925bc2?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');background-size: cover;background-position: center;display:flex;align-items:center;justify-content:center;color:white;font-size:2rem;font-weight:700;">
+                            Adventure Sports
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-image">
+                        <div
+                            style="width:100%;height:500px;background-image:url('https://images.unsplash.com/photo-1680701529599-1a9c712fd9b9?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');background-size: cover;background-position: center;display:flex;align-items:center;justify-content:center;color:white;font-size:2rem;font-weight:700;">
+                            Scenic Landscapes
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-nav prev" onclick="moveCarousel('gallery', -1)">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            <button class="carousel-nav next" onclick="moveCarousel('gallery', 1)">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <div class="carousel-dots" id="galleryDots"></div>
+        </div>
+    </section>
+
+    <!-- Adventures Section -->
+    <section class="carousel-section alt-bg" id="adventures">
+        <h2 class="section-title">Adventures</h2>
+        <div class="carousel-container">
+            <div class="carousel-wrapper" id="adventuresCarousel">
+                <div class="carousel-slide">
+                    <div class="carousel-image">
+                        <div
+                            style="width:100%;height:500px;background-image:url('https://plus.unsplash.com/premium_photo-1742490035492-3bdd96311f74?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');background-size: cover;background-position: center;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;padding:2rem;">
+                            <i class="bi bi-helicopter" style="font-size:5rem;margin-bottom:1rem;"></i>
+                            <h3 style="font-size:2.5rem;font-weight:700;margin-bottom:1rem;">Helicopter Rides</h3>
+                            <p style="font-size:1.2rem;text-align:center;max-width:600px;">Soar above the majestic
+                                Himalayas and witness breathtaking aerial views of snow-capped peaks and pristine
+                                valleys</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-image">
+                        <div
+                            style="width:100%;height:500px;background-image:url('https://images.unsplash.com/photo-1709882370244-4fae019515c2?q=80&w=928&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');background-size: cover;background-position: center;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;padding:2rem;">
+                            <i class="bi bi-snow" style="font-size:5rem;margin-bottom:1rem;"></i>
+                            <h3 style="font-size:2.5rem;font-weight:700;margin-bottom:1rem;">Skiing</h3>
+                            <p style="font-size:1.2rem;text-align:center;max-width:600px;">Experience world-class skiing
+                                on pristine slopes with professional instructors and top-notch equipment</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-image">
+                        <div
+                            style="width:100%;height:500px;background-image:url('https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');background-size: cover;background-position: center;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;padding:2rem;">
+                            <i class="bi bi-person-walking" style="font-size:5rem;margin-bottom:1rem;"></i>
+                            <h3 style="font-size:2.5rem;font-weight:700;margin-bottom:1rem;">Hiking</h3>
+                            <p style="font-size:1.2rem;text-align:center;max-width:600px;">Trek through scenic mountain
+                                trails, discover hidden valleys, and connect with nature on guided hiking expeditions
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-image">
+                        <div
+                            style="width:100%;height:500px;background-image:url('images/mountain bikes.jpg');background-size: cover;background-position: center;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;padding:2rem;">
+                            <i class="bi bi-bicycle" style="font-size:5rem;margin-bottom:1rem;"></i>
+                            <h3 style="font-size:2.5rem;font-weight:700;margin-bottom:1rem;">Mountain Biking</h3>
+                            <p style="font-size:1.2rem;text-align:center;max-width:600px;">Challenge yourself on rugged
+                                mountain terrain with thrilling downhill rides and scenic cycling routes</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-image">
+                        <div
+                            style="width:100%;height:500px;background-image:url('https://images.unsplash.com/photo-1629248457649-b082812aea6c?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');background-size: cover;background-position: center;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;padding:2rem;">
+                            <i class="bi bi-water" style="font-size:5rem;margin-bottom:1rem;"></i>
+                            <h3 style="font-size:2.5rem;font-weight:700;margin-bottom:1rem;">River Rafting</h3>
+                            <p style="font-size:1.2rem;text-align:center;max-width:600px;">Navigate through exciting
+                                rapids and enjoy the thrill of white water rafting in pristine Himalayan rivers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-image">
+                        <div
+                            style="width:100%;height:500px;background-image:url('https://plus.unsplash.com/premium_photo-1663089705266-11b95d2d0121?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');background-size: cover;background-position: center;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;padding:2rem;">
+                            <i class="bi bi-parachute" style="font-size:5rem;margin-bottom:1rem;"></i>
+                            <h3 style="font-size:2.5rem;font-weight:700;margin-bottom:1rem;">Paragliding</h3>
+                            <p style="font-size:1.2rem;text-align:center;max-width:600px;">Glide through the skies and
+                                experience the ultimate freedom with tandem paragliding over stunning landscapes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-nav prev" onclick="moveCarousel('adventures', -1)">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            <button class="carousel-nav next" onclick="moveCarousel('adventures', 1)">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <div class="carousel-dots" id="adventuresDots"></div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages" id="packages">
+        <h2 class="section-title">Our Packages</h2>
+        <div class="packages-grid">
+            <div class="package-card">
+                <div class="package-image"style="background-image:url('https://plus.unsplash.com/premium_photo-1661962344178-19930ba15492?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');background-size: cover;background-position: center;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;padding:2rem;">
+                    <i class="bi bi-mountains"></i>
+                </div>
+                <div class="package-header">
+                    <h3>Ladakh Explorer</h3>
+                    <p class="package-duration">
+                        <i class="bi bi-calendar-check"></i> 7 Days / 6 Nights
+                    </p>
+                </div>
+                <div class="package-body">
+                    <p>
+                        Discover the moonland of Ladakh with visits to Leh, Nubra Valley, Pangong Lake, and ancient
+                        monasteries. Experience the unique culture and breathtaking landscapes of the high Himalayas.
+                    </p>
+                    <a href="#contact" class="package-button">
+                        <i class="bi bi-calendar-plus"></i> Book Now
+                    </a>
+                </div>
+            </div>
+
+            <div class="package-card">
+                <div class="package-image" style="background-image: url('https://images.unsplash.com/photo-1643449415972-87d4cfe882a1?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');background-size: cover;background-position: center;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;padding:2rem;">
+                    <i class="bi bi-person-hiking"></i>
+                </div>
+                <div class="package-header">
+                    <h3>Himalayan Trek</h3>
+                    <p class="package-duration">
+                        <i class="bi bi-calendar-check"></i> 10 Days / 9 Nights
+                    </p>
+                </div>
+                <div class="package-body">
+                    <p>
+                        Challenge yourself with an authentic trekking experience through pristine valleys, high-altitude
+                        passes, and remote villages. Perfect for adventure enthusiasts seeking the ultimate mountain
+                        experience.
+                    </p>
+                    <a href="#contact" class="package-button">
+                        <i class="bi bi-calendar-plus"></i> Book Now
+                    </a>
+                </div>
+            </div>
+
+            <div class="package-card">
+                <div class="package-image" style="background-image: url('https://images.unsplash.com/photo-1601047095317-25a0ad9933f1?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');background-size: cover;background-position: center;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;padding:2rem;">
+                </div>
+                <div class="package-header">
+                    <h3>Spiritual Journey</h3>
+                    <p class="package-duration">
+                        <i class="bi bi-calendar-check"></i> 5 Days / 4 Nights
+                    </p>
+                </div>
+                <div class="package-body">
+                    <p>
+                        Immerse yourself in India's spiritual heritage with visits to sacred temples, ashrams, and
+                        meditation centers. Experience yoga, meditation, and ancient wisdom in serene Himalayan
+                        settings.
+                    </p>
+                    <a href="#contact" class="package-button">
+                        <i class="bi bi-calendar-plus"></i> Book Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="more-packages-container">
+            <a href="#contact" class="more-packages-btn">
+                <i class="bi bi-grid-3x3-gap"></i> View More Packages
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-container">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-button">
+                    <i class="bi bi-send-fill"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Reviews Carousel Section -->
+    <section class="carousel-section" id="reviews">
+        <h2 class="section-title">What Our Travelers Say</h2>
+        <div class="carousel-container">
+            <div class="carousel-wrapper" id="reviewsCarousel">
+                <div class="review-slide">
+                    <div class="review-content">
+                        <div class="review-stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="review-text">"An absolutely incredible experience! The houseboat stay was magical, and
+                            the team made sure every detail was perfect. The views of Dal Lake at sunrise were
+                            unforgettable."</p>
+                        <p class="review-author">Rajesh Kumar</p>
+                        <p class="review-location">Mumbai, India</p>
+                    </div>
+                </div>
+                <div class="review-slide">
+                    <div class="review-content">
+                        <div class="review-stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="review-text">"The Ladakh tour was the adventure of a lifetime! Professional guides,
+                            well-planned itinerary, and breathtaking scenery at every turn. Highly recommended!"</p>
+                        <p class="review-author">Priya Sharma</p>
+                        <p class="review-location">Delhi, India</p>
+                    </div>
+                </div>
+                <div class="review-slide">
+                    <div class="review-content">
+                        <div class="review-stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="review-text">"Perfect honeymoon destination! The romantic suite was beautifully
+                            decorated, and the staff went above and beyond to make our stay special. We'll cherish these
+                            memories forever."</p>
+                        <p class="review-author">Amit & Neha Patel</p>
+                        <p class="review-location">Bangalore, India</p>
+                    </div>
+                </div>
+                <div class="review-slide">
+                    <div class="review-content">
+                        <div class="review-stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="review-text">"Family vacation done right! The kids loved the houseboat, and we enjoyed
+                            the authentic Kashmiri cuisine. The location is perfect for exploring Srinagar's
+                            attractions."</p>
+                        <p class="review-author">Vikram Reddy</p>
+                        <p class="review-location">Hyderabad, India</p>
+                    </div>
+                </div>
+                <div class="review-slide">
+                    <div class="review-content">
+                        <div class="review-stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="review-text">"The spiritual journey package exceeded all expectations. Peaceful,
+                            enlightening, and beautifully organized. The meditation sessions in the Himalayas were
+                            transformative."</p>
+                        <p class="review-author">Anjali Desai</p>
+                        <p class="review-location">Pune, India</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-nav prev" onclick="moveCarousel('reviews', -1)">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            <button class="carousel-nav next" onclick="moveCarousel('reviews', 1)">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <div class="carousel-dots" id="reviewsDots"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Contact Information</h3>
+                <p><i class="bi bi-telephone-fill"></i> +91 9906928490</p>
+                <p><i class="bi bi-envelope-fill"></i> info@indohimalayan.com</p>
+                <p><i class="bi bi-clock-fill"></i> Mon - Sat: 9:00 AM - 7:00 PM</p>
+            </div>
+            <div class="footer-section">
+                <h3>Location</h3>
+                <p><i class="bi bi-geo-alt-fill"></i> Nigeen Lake Srinagar</p>
+                <p><i class="bi bi-building"></i> J&K</p>
+                <p><i class="bi bi-globe"></i> Serving travelers across Jammu Kashmir & Ladakh</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="#home"><i class="bi bi-instagram" style="color: red;"></i> Instagram</a></p>
+                <p><a href="#packages"><i class="bi bi-facebook" style="color: rgb(49, 138, 240);"></i> Facebook</a></p>
+                <p><a href="https://wa.me/+919906928490" target="_blank"><i class="bi bi-whatsapp" style="color: green;"></i> Chat with us on WhatsApp</a></p>
+                <p><a href="tel:+919906928490"><i class="bi bi-telephone" style="color: white;"></i> Call Now</a></p>
+                <p><a href="#contact"><i class="bi bi-geo-alt-fill" style="color:red;"></i> Find Us</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Indo Himalayan Travels. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            e.target.reset();
+        });
+
+        // Carousel functionality
+        const carousels = {
+            gallery: { current: 0, total: 6 },
+            adventures: { current: 0, total: 6 },
+            reviews: { current: 0, total: 5 }
+        };
+
+        function initCarousels() {
+            // Initialize dots for each carousel
+            Object.keys(carousels).forEach(name => {
+                const dotsContainer = document.getElementById(`${name}Dots`);
+                const total = carousels[name].total;
+
+                for (let i = 0; i < total; i++) {
+                    const dot = document.createElement('button');
+                    dot.className = `carousel-dot ${i === 0 ? 'active' : ''}`;
+                    dot.onclick = () => goToSlide(name, i);
+                    dotsContainer.appendChild(dot);
+                }
+            });
+
+            // Auto-play carousels
+            Object.keys(carousels).forEach(name => {
+                setInterval(() => moveCarousel(name, 1), 5000);
+            });
+        }
+
+        function moveCarousel(name, direction) {
+            const carousel = carousels[name];
+            carousel.current = (carousel.current + direction + carousel.total) % carousel.total;
+            updateCarousel(name);
+        }
+
+        function goToSlide(name, index) {
+            carousels[name].current = index;
+            updateCarousel(name);
+        }
+
+        function updateCarousel(name) {
+            const carousel = carousels[name];
+            const wrapper = document.getElementById(`${name}Carousel`);
+            const dots = document.getElementById(`${name}Dots`).children;
+
+            wrapper.style.transform = `translateX(-${carousel.current * 100}%)`;
+
+            // Update dots
+            Array.from(dots).forEach((dot, index) => {
+                dot.classList.toggle('active', index === carousel.current);
+            });
+        }
+
+        // Initialize carousels on page load
+        initCarousels();
+    </script>
+</body>
+
+</html>
